@@ -1,0 +1,5 @@
+{
+  "name": "InsightStream - Customer Feedback Analyzer",
+  "description": "Upload customer feedback or paste text to instantly generate AI-powered insights, sentiment analysis, and actionable recommendations using Gemini.",
+  "requestFramePermissions": []
+}
