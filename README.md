@@ -21,8 +21,13 @@ InsightStream is an AI-powered analytics dashboard that transforms raw customer 
 
 ## 📦 Setup & Usage
 
-1. **API Key**: This application requires a valid Google Gemini API Key.
-   - The app expects `process.env.API_KEY` to be available in the execution environment.
+1. **Install & Configure API Key**:
+   ```bash
+   npm install
+   cp .env.example .env   # Add your GEMINI_API_KEY
+   npm run dev
+   ```
+   - `vite.config.ts` maps `GEMINI_API_KEY` from `.env` into `process.env.API_KEY` and `process.env.GEMINI_API_KEY`.
 
 2. **Input Methods**:
    - **Paste Text**: Copy-paste raw feedback. For batch analysis, separate entries by new lines.
