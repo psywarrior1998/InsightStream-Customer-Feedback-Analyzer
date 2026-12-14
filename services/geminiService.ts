@@ -1,9 +1,13 @@
 import { GoogleGenAI, Type, Schema } from "@google/genai";
 import { AnalysisResult } from "../types";
 
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-
 export const analyzeFeedback = async (feedbackText: string): Promise<AnalysisResult> => {
+  const apiKey = process.env.API_KEY || process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    throw new Error("Missing GEMINI_API_KEY. Create a .env file with GEMINI_API_KEY=your_key and restart the dev server.");
+  }
+  const ai = new GoogleGenAI({ apiKey });
+
   // Using gemini-3-pro-preview for advanced reasoning and complex text tasks
   const modelId = "gemini-3-pro-preview"; 
 
